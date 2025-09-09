@@ -1,0 +1,146 @@
+{
+    "success": true,
+    "data": {
+      "metadata": {
+        "restaurant_name": null,
+        "menu_language": ["en", "zh"],
+        "extracted_at": "2024-07-06T12:00:00Z",
+        "cuisine_distribution": {
+          "Grilled/BBQ": 2,
+          "Roasted/Baked": 2,
+          "Rice/Noodles": 2,
+          "Vegetarian/Tofu": 1,
+          "Braised/Stewed": 1
+        },
+        "primary_cuisine": "Grilled/BBQ"
+      },
+      "menu_items": [
+        {
+          "id": "item_1",
+          "primary_name": "TANDOORI LAMB CHOPS",
+          "translations": { "zh": "天多利烤羊架" },
+          "description": "mustard paste, salad, coriander and lime",
+          "price": 263,
+          "cuisine_category": "North Indian",
+          "cuisine_matches": [
+            { "category": "North Indian", "confidence": 0.95 },
+            { "category": "Grilled/BBQ", "confidence": 0.9 },
+            { "category": "Lamb", "confidence": 0.95 },
+            { "category": "Main Course", "confidence": 0.85 },
+            { "category": "Umami", "confidence": 0.75 }
+          ],
+          "cuisine_tags": ["North Indian", "Grilled/BBQ", "Lamb", "Main Course", "Umami"]
+        },
+        {
+          "id": "item_2",
+          "primary_name": "TANDOORI SALMON FILLET",
+          "translations": { "zh": "天多利烤三文魚" },
+          "description": "yoghurt, lime, coriander and spices",
+          "price": 220,
+          "cuisine_category": "North Indian",
+          "cuisine_matches": [
+            { "category": "North Indian", "confidence": 0.95 },
+            { "category": "Roasted/Baked", "confidence": 0.9 },
+            { "category": "Seafood", "confidence": 0.95 },
+            { "category": "Main Course", "confidence": 0.85 },
+            { "category": "Mild", "confidence": 0.7 }
+          ],
+          "cuisine_tags": ["North Indian", "Roasted/Baked", "Seafood", "Main Course", "Mild"]
+        },
+        {
+          "id": "item_3",
+          "primary_name": "Change basmati rice to naan or roti",
+          "translations": { "zh": "印度糙米飯轉印度烤餅或拉餅" },
+          "description": null,
+          "price": 21,
+          "cuisine_category": "North Indian",
+          "cuisine_matches": [
+            { "category": "North Indian", "confidence": 0.95 },
+            { "category": "Rice/Noodles", "confidence": 0.9 },
+            { "category": "Main Course", "confidence": 0.85 },
+            { "category": "Vegetarian/Tofu", "confidence": 0.8 },
+            { "category": "Mild", "confidence": 0.75 }
+          ],
+          "cuisine_tags": ["North Indian", "Rice/Noodles", "Main Course", "Vegetarian/Tofu", "Mild"]
+        },
+        {
+          "id": "item_4",
+          "primary_name": "TANDOORI POMFRET",
+          "translations": { "zh": "天多利烤鯧魚" },
+          "description": "mustard and turmeric marinated whole pomfret, mint and tamarind chutney",
+          "price": 198,
+          "cuisine_category": "North Indian",
+          "cuisine_matches": [
+            { "category": "North Indian", "confidence": 0.98 },
+            { "category": "Roasted/Baked", "confidence": 0.95 },
+            { "category": "Seafood", "confidence": 0.98 },
+            { "category": "Main Course", "confidence": 0.9 },
+            { "category": "Spicy", "confidence": 0.85 }
+          ],
+          "cuisine_tags": ["North Indian", "Roasted/Baked", "Seafood", "Main Course", "Spicy"]
+        },
+        {
+          "id": "item_5",
+          "primary_name": "TANDOORI CHICKEN TIKKA",
+          "translations": { "zh": "天多利烤咖喱雞脾" },
+          "description": "chicken thighs marinated in lime, mint and spices",
+          "price": 142,
+          "cuisine_category": "North Indian",
+          "cuisine_matches": [
+            { "category": "North Indian", "confidence": 0.98 },
+            { "category": "Grilled/BBQ", "confidence": 0.95 },
+            { "category": "Chicken", "confidence": 0.99 },
+            { "category": "Main Course", "confidence": 0.85 },
+            { "category": "Spicy", "confidence": 0.75 }
+          ],
+          "cuisine_tags": ["North Indian", "Grilled/BBQ", "Chicken", "Main Course", "Spicy"]
+        },
+        {
+          "id": "item_6",
+          "primary_name": "METHI MURG",
+          "translations": { "zh": "雞肉葫蘆巴咖喱" },
+          "description": "Garden Room special chicken curry, flavoured with fenugreek",
+          "price": 105,
+          "cuisine_category": "South Asian",
+          "cuisine_matches": [
+            { "category": "South Asian", "confidence": 0.95 },
+            { "category": "North Indian", "confidence": 0.9 },
+            { "category": "Chicken", "confidence": 0.95 },
+            { "category": "Braised/Stewed", "confidence": 0.85 },
+            { "category": "Main Course", "confidence": 0.9 }
+          ],
+          "cuisine_tags": ["South Asian", "North Indian", "Chicken", "Braised/Stewed", "Main Course"]
+        },
+        {
+          "id": "item_7",
+          "primary_name": "BIRYANI",
+          "translations": { "zh": "印度咖哩香料雞肉飯" },
+          "description": "chicken, egg, garlic raita and salad",
+          "price": 122,
+          "cuisine_category": "North Indian",
+          "cuisine_matches": [
+            { "category": "North Indian", "confidence": 0.95 },
+            { "category": "Chicken", "confidence": 0.95 },
+            { "category": "Main Course", "confidence": 0.9 },
+            { "category": "Rice/Noodles", "confidence": 0.9 },
+            { "category": "Mild", "confidence": 0.7 }
+          ],
+          "cuisine_tags": ["North Indian", "Chicken", "Main Course", "Rice/Noodles", "Mild"]
+        }
+      ],
+      "sections": [
+        { "name": "INDIAN", "item_ids": ["item_1","item_2","item_3","item_4","item_5","item_6","item_7"] },
+        { "name": "BEVERAGES", "item_ids": [] },
+        { "name": "DESSERTS", "item_ids": [] },
+        { "name": "CHINESE", "item_ids": [] }
+      ],
+      "statistics": {
+        "total_items": 7,
+        "total_sections": 4
+      }
+    },
+    "error": null,
+    "session_id": "ae890f31-41f6-4396-9e09-e98a90c6deea",
+    "items_extracted": 7
+  }
+  

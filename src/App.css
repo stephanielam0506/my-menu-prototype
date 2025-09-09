@@ -1,0 +1,196 @@
+/* =========================
+   Global typography
+========================= */
+body,
+button,
+input,
+textarea,
+.tndr-card,
+.tndr-body,
+.tndr-header {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.tndr-card-header .h4 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+.tndr-body .tbox .small {
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #9aa0a6;
+}
+.tndr-body .tbox div {
+  font-size: 15px;
+  font-weight: 400;
+  color: #e6e6e6;
+}
+.tndr-card,
+.tndr-card *:not(.text-secondary) { color: #fff; }
+
+/* make sure the page fills the viewport */
+html, body, #root { height: 100%; }
+body { margin: 0; } /* kill default body margin */
+
+/* force a full-screen layer that always centers its child */
+.center-absolute{
+  position: fixed;    /* fill the window regardless of parents */
+  inset: 0;           /* top/right/bottom/left: 0 */
+  display: grid;
+  place-items: center; /* perfect center */
+  z-index: 1;
+  pointer-events: none; /* so other fixed UI can still be clicked if needed */
+}
+
+/* the card itself (re-enables pointer events and constrains width) */
+.center-absolute .center-card{
+  pointer-events: auto;
+  width: min(92vw, 420px); /* phone-ish width; shrinks on small screens */
+}
+
+
+/* Floating green button fixed to bottom-left */
+.fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  z-index: 1000;
+}
+
+
+/* =========================
+   Modal rail + stage
+========================= */
+.tndr-content { overflow: visible; }
+.tndr-dialog  { max-width: 460px; margin: 24px auto; }
+.tndr-stage   { position: relative; width: min(92vw, 460px); height: 86vh; }
+
+/* =========================
+   Card & scrollable content
+========================= */
+.tndr-card{
+  position: absolute; inset: 0;
+  background: #000;
+  border-radius: 22px;
+  box-shadow: 0 16px 36px rgba(0,0,0,.5);
+  display: flex; flex-direction: column;
+  overflow: hidden;                /* the shell never scrolls */
+  transition: transform 320ms ease, opacity 320ms ease;
+  will-change: transform, opacity;
+}
+.tndr-card-header{
+  background: linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.85));
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky; top: 0; z-index: 3;
+}
+.tndr-scroll{
+  flex: 1 1 auto;
+  overflow-y: auto;               /* body scrolls */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tndr-scroll::-webkit-scrollbar{ display:none; }
+.tndr-hero{
+  width: 100%;
+  height: 360px; min-height: 260px;
+  background:#0b0b0b;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  overflow: hidden;
+}
+.tndr-hero img{ width:100%; height:100%; object-fit:cover; display:block; }
+.tndr-body{ padding:14px; padding-bottom:150px; }
+.tbox{
+  background:#1a1a1a;
+  border-radius:12px;
+  padding:12px 14px;
+  width:92%;
+  margin:0 auto 12px;
+  color:#fff;
+}
+.tbox .text-secondary{ color:#9aa0a6 !important; }
+
+/* =========================
+   Floating actions
+========================= */
+.tndr-fabbar{
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: 90px; z-index: 2000;
+  pointer-events: none;
+}
+.tndr-fabwrap{
+  pointer-events: auto;
+  display: flex; gap: 14px; align-items: center; justify-content: center;
+  white-space: nowrap;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 10px 14px;
+  border-radius: 999px;
+  max-width: 460px;
+}
+
+/* =========================
+   Card stack & swipe anims
+========================= */
+.card-back  { z-index: 1; transform: scale(0.98); opacity: .72; pointer-events: none; }
+.card-front { z-index: 2; }
+.card-back.promote { transform: scale(1); opacity: 1; transition: transform 320ms ease, opacity 320ms ease; }
+
+.tndr-card.leaving-left  { transform: translateX(-120%) rotate(-8deg); opacity: 0; }
+.tndr-card.leaving-right { transform: translateX( 120%) rotate( 8deg); opacity: 0; }
+.tndr-card.leaving-up    { transform: translateY(-120%) scale(.96);  opacity: 0; }
+.card-front.leaving-left,
+.card-front.leaving-right,
+.card-front.leaving-up{ pointer-events:none; z-index: 3; }
+
+/* =========================
+   Action circle buttons
+========================= */
+.acircle{
+  background:#2b2b2b !important;
+  border:none !important;
+  color:#fff !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+.acircle:focus { outline:none; }
+.acircle:active{ transform: scale(.92); }
+.acircle--nope:hover  { background:#dc3545 !important; transform: scale(1.15); }
+.acircle--super:hover { background:#0d6efd !important; transform: scale(1.15); }
+.acircle--like:hover  { background:#198754 !important; transform: scale(1.15); }
+
+/* =========================
+   Modal chrome tweaks
+========================= */
+.modal-body{ scrollbar-width:none; }
+.modal-body::-webkit-scrollbar{ width:0; height:0; }
+
+
+.tndr-card.rewinding-left {
+  transform: translateX(-120%) rotate(-8deg); /* Start off-screen to the left */
+  animation: rewind-left 320ms ease forwards;
+}
+
+@keyframes rewind-left {
+  from {
+    transform: translateX(-120%) rotate(-8deg); /* Off-screen */
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) rotate(0); /* Back to the deck */
+    opacity: 1;
+  }
+}
